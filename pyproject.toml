@@ -1,0 +1,35 @@
+[project]
+name = "research-hypergraph-percolation"
+version = "0.1.0"
+description = "Percolation thresholds in random hypergraphs with variable hyperedge sizes"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy",
+    "scipy",
+    "matplotlib",
+    "pandas",
+    "jupyter",
+    "ipykernel",
+    "networkx",       # graph algorithms (percolation, etc.)
+    "scikit-learn",   # ML
+    "tqdm",           # progress bars
+]
+
+[project.optional-dependencies]
+quantum = [
+    "qiskit",
+    "pennylane",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+
+[tool.uv]
+dev-dependencies = [
+    "pytest",
+    "ruff",
+]
